@@ -1,0 +1,11 @@
+{
+ "name": "Meine Ziele",
+ "short_name": "Meine Ziele",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#e4cfc4",
+ "theme_color": "#e4cfc4"
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Meine Ziele</title>
+<script>if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)location.replace('./')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><meta name="theme-color" content="#e4cfc4">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meine Ziele">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none'">
+<link rel="manifest" href="symbol.webmanifest"><link rel="apple-touch-icon" id="ati" href="symbole/herz-rose.png">
+<style>
+@font-face{font-family:"DM Sans";font-weight:400;src:url(fonts/dm-sans-latin-400-normal.woff2)}@font-face{font-family:"DM Sans";font-weight:600;src:url(fonts/dm-sans-latin-600-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#e4cfc4;color:#2c1a18;font:17px/1.45 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}h1{font-size:27px;letter-spacing:-.03em;margin:0 0 12px}h2{font-size:18px;margin:22px 0 10px}p{margin:0}
+.vor{position:sticky;top:0;z-index:2;display:flex;gap:16px;align-items:center;background:#fffdfa;border-radius:14px;padding:14px;box-shadow:0 4px 16px #5a2a2824}.vor img{width:84px;height:84px;border-radius:19px;flex:none;box-shadow:0 2px 8px #5a2a2833}.vor b{display:block;margin-bottom:3px}.vor p{font-size:15px;line-height:1.4}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.g button,.f button{border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer}.g img{width:100%;display:block;border-radius:23%}.g button{border-radius:20px;outline-offset:3px}
+.f{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;justify-items:center}.f button,.f label{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;outline-offset:3px}
+[aria-pressed=true]{outline:3px solid #7b4340}.f label{position:relative;overflow:hidden;cursor:pointer;background:conic-gradient(#d8453e,#e6a23c,#e8d84a,#5fae5b,#4a9ec0,#5a5fc0,#b255a8,#d8453e)}.f label input{position:absolute;inset:-10px;width:80px;height:80px;opacity:0}
+.z{display:grid;grid-template-columns:1fr 1fr;gap:10px}.z label{display:grid;place-items:center;text-align:center;min-height:50px;border-radius:11px;background:#fffdfa;font-weight:600;cursor:pointer;position:relative}.z input[type=file]{position:absolute;inset:0;opacity:0;width:100%}.z input[type=text]{width:100%;min-height:50px;border:1px solid #cdb0a2;border-radius:11px;background:#fffdfa;font:18px "DM Sans",sans-serif;text-align:center}
+.n{margin-top:12px;font-size:15px;color:#5b3d36}.n:empty{display:none}
+</style></head><body><main>
+<h1>Dein App-Symbol</h1>
+<div class="vor"><img id="vb" alt="So sieht dein Symbol aus"><div><b>So geht es weiter</b><p>Tippe in Safari auf Teilen und dann auf „Zum Home-Bildschirm“.</p></div></div>
+<h2>Symbol</h2><div class="g" id="s"></div>
+<h2>Oder etwas Eigenes</h2><div class="z"><input type="text" id="em" placeholder="Emoji eintippen" aria-label="Emoji" autocomplete="off"><label>Eigenes Foto<input type="file" id="fo" accept="image/*"></label></div>
+<h2>Hintergrund</h2><div class="f" id="b"></div>
+<h2 id="fh">Farbe des Symbols</h2><div class="f" id="f"></div>
+<p class="n" id="n"></p>
+</main><script src="symbole.js"></script><script>
+const $=i=>document.getElementById(i),W={art:'s',s:'herz',far:'rose',b:FAR.rose[1],f:FAR.rose[2]},url=v=>'data:image/svg+xml,'+encodeURIComponent(v);let foto=null,lauf=0;
+const B=Object.entries(FAR),FF=['#7b4340','#fbeee2','#ffffff','#6e1f29','#a03f55','#46583a','#2d4356','#5b4467','#74511b','#2a1b1a','#e4c3b8'];
+$('b').innerHTML=B.map(([k,x])=>`<button data-b="${k}" style="background:${x[1]}" aria-label="${x[0]}"></button>`).join('')+'<label aria-label="Eigene Farbe"><input type="color" id="bc"></label>';
+$('f').innerHTML=FF.map(c=>`<button data-f="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('')+'<label aria-label="Eigene Farbe"><input type="color" id="fc"></label>';
+const lade=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function zeig(){const l=++lauf;$('s').innerHTML=Object.entries(SYM).map(([k,x])=>`<button data-s="${k}" aria-label="${x[0]}" aria-pressed="${W.art=='s'&&k==W.s}"><img src="${url(symBild(k,W.b,W.f,120))}" alt=""></button>`).join('');
+  document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',FAR[b.dataset.b][1]==W.b));document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==W.f));
+  $('f').hidden=$('fh').hidden=W.art!='s';$('f').style.display=W.art=='s'?'':'none';
+  // Fertige Kombinationen liegen als Datei bereit, alles andere wird hier gezeichnet
+  const fertig=W.art=='s'&&B.find(([,x])=>x[1]==W.b&&x[2]==W.f);let u;
+  if(fertig)u=`symbole/${W.s}-${fertig[0]}.png`;
+  else{const c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.fillStyle=W.b;x.fillRect(0,0,360,360);
+    if(W.art=='s')x.drawImage(await lade(url(symBild(W.s,W.b,W.f,360))),0,0,360,360);
+    else if(W.art=='f'){const s=Math.max(360/foto.naturalWidth,360/foto.naturalHeight),w=foto.naturalWidth*s,h=foto.naturalHeight*s;x.drawImage(foto,(360-w)/2,(360-h)/2,w,h)}
+    else{x.font='230px "Apple Color Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='alphabetic';const m=x.measureText(W.em),g=Math.min(1,270/m.width);x.translate(180,180);x.scale(g,g);x.fillStyle=W.f;x.fillText(W.em,0,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}
+    if(l!=lauf)return;u=c.toDataURL('image/png')}
+  $('vb').src=u;const a=document.createElement('link');a.rel='apple-touch-icon';a.id='ati';a.href=u;$('ati').replaceWith(a);
+  $('n').textContent=fertig?'':'Schau beim Hinzufügen kurz auf das kleine Bild neben dem Namen. Ist dort nicht dein eigenes Symbol zu sehen, nimm bitte ein Symbol mit passendem Hintergrund von oben.'}
+document.addEventListener('click',v=>{const d=v.target.closest('button')?.dataset;if(!d)return;if(d.s){W.art='s';W.s=d.s}if(d.b){W.b=FAR[d.b][1];W.f=FAR[d.b][2]}if(d.f)W.f=d.f;zeig()});
+$('bc').oninput=v=>{W.b=v.target.value;zeig()};$('fc').oninput=v=>{W.f=v.target.value;zeig()};
+$('em').oninput=v=>{const t=v.target.value.trim(),a=t&&(window.Intl?.Segmenter?[...new Intl.Segmenter('de').segment(t)].map(x=>x.segment):[...t]);if(!a)W.art='s';else{W.art='e';W.em=a[a.length-1];v.target.value=W.em}zeig()};
+$('fo').onchange=async v=>{const f=v.target.files[0];if(!f)return;try{foto=await lade(URL.createObjectURL(f));W.art='f';$('em').value='';zeig()}catch{$('n').textContent='Dieses Foto kann ich nicht öffnen.'}};
+zeig();
+</script></body></html>
